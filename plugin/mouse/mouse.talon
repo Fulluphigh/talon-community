@@ -27,6 +27,18 @@ mid click:
     # close the mouse grid
     user.grid_close()
 
+back:
+    # Button 3
+    tracking.zoom_cancel()
+    mouse_click(3)
+    user.grid_close()
+
+forward:
+    # Button 4
+    tracking.zoom_cancel()
+    mouse_click(4)
+    user.grid_close()
+
 #see keys.py for modifiers.
 #defaults
 #command
@@ -75,6 +87,12 @@ right drag | righty drag:
     # close zoom if open
     tracking.zoom_cancel()
     user.mouse_drag(1)
+    # close the mouse grid
+    user.grid_close()
+mid drag | mid rag | middle drag:
+    # close zoom if open
+    tracking.zoom_cancel()
+    user.mouse_drag(2)
     # close the mouse grid
     user.grid_close()
 end drag | drag end: user.mouse_drag_end()

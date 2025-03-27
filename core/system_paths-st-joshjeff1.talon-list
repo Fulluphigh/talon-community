@@ -1,0 +1,16 @@
+list: user.system_paths
+hostname: st-joshjeff1
+-
+user: /Users/joshjeff
+desktop: /Users/joshjeff/Desktop
+desk: /Users/joshjeff/Desktop
+documents: /Users/joshjeff/Documents
+docks: /Users/joshjeff/Documents
+downloads: /Users/joshjeff/Downloads
+music: /Users/joshjeff/Music
+pictures: /Users/joshjeff/Pictures
+videos: /Users/joshjeff/Videos
+talon home: /Users/joshjeff/.talon
+talon recordings: /Users/joshjeff/.talon/recordings
+talon user: /Users/joshjeff/.talon/user
+home: /Users/joshjeff
