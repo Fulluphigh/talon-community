@@ -49,10 +49,11 @@ comment next clip:
     user.select_next_occurrence(clip.text())
     sleep(100ms)
     code.toggle_comment()
-go last <user.text> [over]:
-    user.select_previous_occurrence(text)
-    sleep(100ms)
-    edit.right()
+# Annoying useless stupid shit that conflicts with "go left" because this voice engine is trash
+#go last <user.text> [over]:
+ #   user.select_previous_occurrence(text)
+  #  sleep(100ms)
+   # edit.right()
 go last clip:
     user.select_previous_occurrence(clip.text())
     sleep(100ms)

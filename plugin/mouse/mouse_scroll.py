@@ -1,4 +1,4 @@
-import time
+import time, threading
 from typing import Literal, Optional
 
 from talon import Context, Module, actions, app, cron, ctrl, imgui, settings, ui
@@ -46,6 +46,12 @@ mod.setting(
     desc="Hiss noise scrolls down when enabled",
 )
 mod.setting(
+    "pop_inverts_hiss_mouse_scroll_direction",
+    type=bool,
+    default=False,
+    desc="popping sound will flip the direction that hissing scrolls the mouse wheel",
+)
+mod.setting(
     "mouse_hide_mouse_gui",
     type=bool,
     default=False,
@@ -79,6 +85,15 @@ def gui_wheel(gui: imgui.GUI):
     gui.line()
     if gui.button("[Wheel] Stop"):
         actions.user.mouse_scroll_stop()
+
+@imgui.open(x=700, y=0)
+def gui_scroll_direction_alert(gui: imgui.GUI):
+    text = ""
+    if hiss_scroll_up:
+        text = "up"
+    else:
+        text = "down"
+    gui.text(f"Scroll direction: {text}")
 
 
 @mod.action_class
@@ -201,6 +216,18 @@ class UserActions:
             else:
                 actions.user.mouse_scroll_stop()
 
+    def noise_trigger_pop():
+        global hiss_scroll_up
+        if settings.get("user.pop_inverts_hiss_mouse_scroll_direction"):
+            hiss_scroll_up = not hiss_scroll_up
+            gui_scroll_direction_alert.show()
+            # leave alert up for two seconds
+            # threading.Timer(2, hide_scroll_direction_alert).start()
+            # ...or not
+            cron.after("2s", hide_scroll_direction_alert)
+
+def hide_scroll_direction_alert():
+    gui_scroll_direction_alert.hide()
 
 def mouse_scroll_continuous(
     new_scroll_dir: Literal[-1, 1],

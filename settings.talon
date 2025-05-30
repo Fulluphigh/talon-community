@@ -1,13 +1,13 @@
 settings():
     # Adjust the scale of the imgui
-    imgui.scale = 1.5
+    imgui.scale = 1.2
 
     # Uncomment to set the speech timeout. This is the amount of time after you stop
     # speaking until Talon starts processing the spoken audio. Default is 0.3s.
-    # speech.timeout = 0.3
+     speech.timeout = 0.45
 
     # Uncomment to enable dark mode for talon help menus
-    # imgui.dark_mode = true
+    imgui.dark_mode = true
 
     # If `true`, automatically show the picker GUI when the file manager has focus
     user.file_manager_auto_show_pickers = false
@@ -31,10 +31,13 @@ settings():
     user.mouse_continuous_scroll_acceleration = 1
 
     # If `true`, stop continuous scroll/gaze scroll with a pop
-    user.mouse_enable_pop_stops_scroll = true
+    user.mouse_enable_pop_stops_scroll = false
 
     # If `true`, stop mouse drag with a pop
-    user.mouse_enable_pop_stops_drag = true
+    user.mouse_enable_pop_stops_drag = false
+
+    # If `true`, popping sound flips the direction that hissing will scroll the mouse wheel
+    user.pop_inverts_hiss_mouse_scroll_direction = true
 
     # Choose how pop click should work in 'control mouse' mode
     # 0 = off
@@ -43,11 +46,11 @@ settings():
     user.mouse_enable_pop_click = 1
 
     # If `true`, use a hissing noise to scroll continuously
-    user.mouse_enable_hiss_scroll = false
+    user.mouse_enable_hiss_scroll = true
 
     # How much time a hiss must last for to be considered a hiss rather than
     # part of speech, in ms
-    user.hiss_scroll_debounce_time = 100
+    user.hiss_scroll_debounce_time = 300
 
     # If `true`, hide the continuous scroll/gaze scroll GUI
     user.mouse_hide_mouse_gui = false
@@ -59,16 +62,16 @@ settings():
     user.mouse_wheel_down_amount = 120
 
     # Set the amount to scroll left/right
-    user.mouse_wheel_horizontal_amount = 40
+    user.mouse_wheel_horizontal_amount = 100
 
     # If `true`, start mouse grid numbering on the bottom left (vs. top left)
-    user.grids_put_one_bottom_left = false 
+    user.grids_put_one_bottom_left = false
 
     # Set the default number of command history lines to display
-    user.command_history_display = 10
+    user.command_history_display = 30
 
     # Set the total number of command history lines to display
-    user.command_history_size = 50
+    user.command_history_size = 500
 
     # Set the time window size for to for pop_twice_to_sleep and pop_twice_to_repeat. By default, the pops must be more than 0.1 seconds apart and less then 0.3 seconds, to reduce false positives
     user.double_pop_speed_minimum = 0.1

@@ -7,10 +7,19 @@ lend:
 bend:
     user.deprecate_command("2024-07-30", "bend", "go line start | head")
     edit.line_start()
+
+
+# I would never purposefully say this, but it interprets it as such all the time,so overriding
+go one start:
+    edit.line_start()
+go one end:
+    edit.line_end()
+# regular commands
 go <number>: edit.jump_line(number)
 go <number> end:
     edit.jump_line(number)
     edit.line_end()
+
 comment [line] <number>:
     user.select_range(number, number)
     code.toggle_comment()

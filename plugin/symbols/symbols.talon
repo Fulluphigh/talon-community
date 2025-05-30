@@ -7,6 +7,8 @@ ellipsis: "..."
 (comma and | spamma): ", "
 arrow: "->"
 dub arrow: "=>"
+(fuck|shit|quo | quode | kwote | kwo) : "'"
+double (fuck|shit|quo | quode | kwote | kwo) : '"'
 
 # Insert delimiter pairs
 <user.delimiter_pair>: user.delimiter_pair_insert(delimiter_pair)

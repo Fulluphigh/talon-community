@@ -185,7 +185,6 @@ def capitalize(text: str) -> str:
 def lower(text: str) -> str:
     return text.lower()
 
-
 def unformat_upper(text: str) -> str:
     return text.lower() if text.isupper() else text
 
@@ -236,6 +235,7 @@ formatter_list = [
     CodeFormatter("NO_SPACES", "", lower, lower),
     CodeFormatter("PRIVATE_CAMEL_CASE", "", lower, capitalize),
     CodeFormatter("PUBLIC_CAMEL_CASE", "", capitalize, capitalize),
+    CodeFormatter("CAPITAL_SNAKE", "_", capitalize, capitalize),
     CodeFormatter("SNAKE_CASE", "_", lower, lower),
     CodeFormatter("DASH_SEPARATED", "-", lower, lower),
     CodeFormatter("DOT_SEPARATED", ".", lower, lower),

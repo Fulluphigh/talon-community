@@ -3,7 +3,7 @@ control off: user.mouse_sleep()
 zoom mouse: tracking.control_zoom_toggle()
 camera overlay: tracking.control_debug_toggle()
 run calibration: tracking.calibrate()
-touch:
+(touch | click):
     # close zoom if open
     tracking.zoom_cancel()
     mouse_click(0)
@@ -13,7 +13,7 @@ touch:
     # Touch automatically ends left drags so this is for right drags specifically
     user.mouse_drag_end()
 
-righty:
+(righty | right click):
     # close zoom if open
     tracking.zoom_cancel()
     mouse_click(1)
@@ -62,7 +62,7 @@ forward:
     key("{modifiers}:up")
     # close the mouse grid
     user.grid_close()
-(dub click | duke):
+(dub click | dub lick | double click):
     # close zoom if open
     tracking.zoom_cancel()
     mouse_click()
@@ -96,56 +96,60 @@ mid drag | mid rag | middle drag:
     # close the mouse grid
     user.grid_close()
 end drag | drag end: user.mouse_drag_end()
-wheel down: user.mouse_scroll_down()
-wheel down here:
+(wheel | mouse) down: user.mouse_scroll_down()
+(wheel | mouse) down big: user.mouse_scroll_down(5)
+(wheel | mouse) down here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_down()
-wheel tiny [down]: user.mouse_scroll_down(0.2)
-wheel tiny [down] here:
+(wheel | mouse) tiny [down]: user.mouse_scroll_down(0.2)
+(wheel | mouse) [down] tiny: user.mouse_scroll_down(0.2)
+(wheel | mouse) tiny [down] here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_down(0.2)
-wheel downer <number_small>: user.mouse_scroll_down_continuous(number_small)
-wheel downer: user.mouse_scroll_down_continuous()
-wheel downer here <number_small>:
+(wheel | mouse) downer <number_small>: user.mouse_scroll_down_continuous(number_small)
+(wheel | mouse) downer: user.mouse_scroll_down_continuous()
+(wheel | mouse) downer here <number_small>:
     user.mouse_move_center_active_window()
     user.mouse_scroll_down_continuous(number_small)
-wheel downer here:
+(wheel | mouse) downer here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_down_continuous()
-wheel up: user.mouse_scroll_up()
-wheel up here:
+(wheel | mouse) up: user.mouse_scroll_up()
+(wheel | mouse) up big: user.mouse_scroll_up(5)
+(wheel | mouse) up here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_up()
-wheel tiny up: user.mouse_scroll_up(0.2)
-wheel tiny up here:
+(wheel | mouse) tiny up: user.mouse_scroll_up(0.2)
+(wheel | mouse) up tiny: user.mouse_scroll_up(0.2)
+(wheel | mouse) tiny up here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_up(0.2)
-wheel upper <number_small>: user.mouse_scroll_up_continuous(number_small)
-wheel upper: user.mouse_scroll_up_continuous()
-wheel upper here <number_small>:
+(wheel | mouse) upper <number_small>: user.mouse_scroll_up_continuous(number_small)
+(wheel | mouse) upper: user.mouse_scroll_up_continuous()
+(wheel | mouse) upper here <number_small>:
     user.mouse_move_center_active_window()
     user.mouse_scroll_up_continuous(number_small)
-wheel upper here:
+(wheel | mouse) upper here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_up_continuous()
-wheel gaze: user.mouse_gaze_scroll()
-wheel gaze here:
+(wheel | mouse) gaze: user.mouse_gaze_scroll()
+(wheel | mouse) gaze here:
     user.mouse_move_center_active_window()
     user.mouse_gaze_scroll()
-wheel left: user.mouse_scroll_left()
-wheel left here:
+(wheel | mouse) left: user.mouse_scroll_left()
+(wheel | mouse) left here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_left()
-wheel tiny left: user.mouse_scroll_left(0.5)
-wheel tiny left here:
+(wheel | mouse) tiny left: user.mouse_scroll_left(0.5)
+(wheel | mouse) tiny left here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_left(0.5)
-wheel right: user.mouse_scroll_right()
-wheel right here:
+(wheel | mouse) right: user.mouse_scroll_right()
+(wheel | mouse) right here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_right()
-wheel tiny right: user.mouse_scroll_right(0.5)
-wheel tiny right here:
+(wheel | mouse) tiny right: user.mouse_scroll_right(0.5)
+(wheel | mouse) tiny right here:
     user.mouse_move_center_active_window()
     user.mouse_scroll_right(0.5)
 copy mouse position: user.copy_mouse_position()

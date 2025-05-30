@@ -135,6 +135,10 @@ class EditActions:
         actions.user.vscode("editor.action.insertLineBefore")
 
     def jump_line(n: int):
+        # why would I ever say go to line one?
+        if n == 1:
+            return
+
         actions.user.vscode("workbench.action.gotoLine")
         actions.insert(str(n))
         actions.key("enter")

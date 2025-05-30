@@ -1,6 +1,13 @@
 #custom vscode commands go here
 app: vscode
 -
+
+# custom
+dupe line: user.vscode("editor.action.copyLinesDownAction")
+go <number> end:
+    edit.jump_line(number)
+    edit.line_end()
+
 tag(): user.find_and_replace
 tag(): user.line_commands
 tag(): user.multiple_cursors
