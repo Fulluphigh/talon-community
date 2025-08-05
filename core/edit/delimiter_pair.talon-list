@@ -17,7 +17,8 @@ twin: "' '"
 quad: '" "'
 skis: ` `
 percentages: % %
-pad: space space
+# pad: space space
+# how fucking useless and stupid is this retorted shit
 
 escaped quad: '\\" \\"'
 escaped twin:  "\\' \\'"

@@ -70,6 +70,7 @@ class UserActions:
         actions.browser.go(address)
 
 
+
 @ctx.action_class("browser")
 class BrowserActions:
     def address() -> str:
@@ -160,3 +161,8 @@ class BrowserActions:
 
     def toggle_dev_tools():
         actions.key("ctrl-shift-i")
+
+    def salesforce_navigate():
+        actions.browser.focus_address()
+        actions.insert("https://stripe.lightning.force.com/")
+        actions.key("cmd-v")

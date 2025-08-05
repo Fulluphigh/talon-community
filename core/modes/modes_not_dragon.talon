@@ -32,6 +32,7 @@ not speech.engine: dragon
 ^go to sleep [<phrase>]$: speech.disable()
 ^talon sleep [<phrase>]$: speech.disable()
 ^talon shut the fuck up [<phrase>]$: speech.disable()
+^talon fucking kill yourself [<phrase>]$: speech.disable()
 
 ^sleep all [<phrase>]$:
     user.switcher_hide_running()

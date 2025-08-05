@@ -52,3 +52,9 @@ class BrowserActions:
     def show_extensions():
         actions.app.tab_open()
         actions.browser.go("chrome://extensions")
+
+
+    def salesforce_navigate():
+        actions.browser.focus_address()
+        actions.insert("https://stripe.lightning.force.com/")
+        actions.key("cmd-v")

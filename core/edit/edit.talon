@@ -48,12 +48,15 @@ indent [more]: edit.indent_more()
 
 # Copy
 copy that: edit.copy()
+copy: edit.copy()
 
 # Cut
 cut that: edit.cut()
+cut: edit.cut()
 
 # Paste
-(pace | paste) that: edit.paste()
+(pace | paste): edit.paste()
+#(pace | paste) that: edit.paste()
 (pace | paste) enter:
     edit.paste()
     key(enter)
@@ -67,12 +70,7 @@ clone line: edit.line_clone()
 new line above: edit.line_insert_up()
 new line below | slap: edit.line_insert_down()
 
-# Insert padding with optional symbols
-padding: user.insert_between(" ", " ")
-(pad | padding) <user.symbol_key>+:
-    insert(" ")
-    user.insert_many(symbol_key_list)
-    insert(" ")
+
 
 # Undo/redo
 undo that: edit.undo()

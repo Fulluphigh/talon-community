@@ -172,6 +172,24 @@ class SentenceFormatter(Formatter):
         return unformat_upper(text)
 
 
+class SentencePlusSpaceFormatter(Formatter):
+    def format(self, text: str) -> str:
+        """Capitalize first word if it's already all lower case"""
+        words = [x for x in re.split(r"(\s+)", text) if x]
+        for i in range(len(words)):
+            word = words[i]
+            if word.isspace():
+                continue
+            if word.islower():
+                words[i] = word.capitalize()
+            break
+        words.append(" ")
+        return "".join(words)
+
+    def unformat(self, text: str) -> str:
+        return unformat_upper(text)
+
+
 def capitalize_first(text: str) -> str:
     stripped = text.lstrip()
     prefix = text[: len(text) - len(stripped)]
@@ -230,6 +248,8 @@ formatter_list = [
     TitleFormatter("CAPITALIZE_ALL_WORDS"),
     # The sentence formatter being called `CAPITALIZE_FIRST_WORD` is a bit of a misnomer, but kept for backward compatibility.
     SentenceFormatter("CAPITALIZE_FIRST_WORD"),
+
+    SentencePlusSpaceFormatter("SENTENCE_PLUS_SPACE"),
     # This is the formatter that actually just capitalizes the first word
     CapitalizeFormatter("CAPITALIZE"),
     CodeFormatter("NO_SPACES", "", lower, lower),

@@ -46,7 +46,7 @@ forward:
 #option = alt
 #shift
 #super = windows key
-<user.modifiers> touch:
+<user.modifiers> (touch|click):
     # close zoom if open
     tracking.zoom_cancel()
     key("{modifiers}:down")
@@ -54,7 +54,7 @@ forward:
     key("{modifiers}:up")
     # close the mouse grid
     user.grid_close()
-<user.modifiers> righty:
+<user.modifiers> (righty|right click ):
     # close zoom if open
     tracking.zoom_cancel()
     key("{modifiers}:down")
@@ -80,19 +80,19 @@ forward:
 left drag | drag | drag start:
     # close zoom if open
     tracking.zoom_cancel()
-    user.mouse_drag(0)
+    user.mouse_drag_toggle(0)
     # close the mouse grid
     user.grid_close()
 right drag | righty drag:
     # close zoom if open
     tracking.zoom_cancel()
-    user.mouse_drag(1)
+    user.mouse_drag_toggle(1)
     # close the mouse grid
     user.grid_close()
 mid drag | mid rag | middle drag:
     # close zoom if open
     tracking.zoom_cancel()
-    user.mouse_drag(2)
+    user.mouse_drag_toggle(2)
     # close the mouse grid
     user.grid_close()
 end drag | drag end: user.mouse_drag_end()

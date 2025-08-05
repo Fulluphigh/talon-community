@@ -19,16 +19,17 @@ go <number>: edit.jump_line(number)
 go <number> end:
     edit.jump_line(number)
     edit.line_end()
-
+##### Shockingly the fucking go to line command doesn't work in intel ja these fucking retards
 comment [line] <number>:
     user.select_range(number, number)
     code.toggle_comment()
 comment <number> until <number>:
     user.select_range(number_1, number_2)
     code.toggle_comment()
-clear [line] <number>:
-    user.select_range(number, number)
-    edit.delete()
+# What fucktard came up with this useless trash
+#clear [line] <number>:
+ #   user.select_range(number, number)
+  #  edit.delete()
 clear <number> until <number>:
     user.select_range(number_1, number_2)
     edit.delete()
